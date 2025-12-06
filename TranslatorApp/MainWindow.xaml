@@ -1,0 +1,28 @@
+<Window x:Class="TranslatorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Çoklu Dil Çeviri" Height="480" Width="720">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <ComboBox x:Name="SourceLangBox" Width="140"/>
+            <TextBlock Text="→" Margin="8,0,8,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="TargetLangBox" Width="140"/>
+        </StackPanel>
+
+        <TextBox x:Name="InputTextBox" Grid.Row="1" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+
+        <Button x:Name="TranslateButton" Grid.Row="2" Content="Çevir" Height="32" Width="100" HorizontalAlignment="Left" Margin="0,8,0,8" Click="TranslateButton_Click"/>
+
+        <TextBox x:Name="OutputTextBox" Grid.Row="3" AcceptsReturn="True" IsReadOnly="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+
+        <TextBlock x:Name="StatusText" Grid.Row="4" Foreground="Gray"/>
+    </Grid>
+</Window>
